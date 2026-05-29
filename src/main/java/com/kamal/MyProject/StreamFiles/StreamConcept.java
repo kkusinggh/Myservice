@@ -1,6 +1,8 @@
 package com.kamal.MyProject.StreamFiles;
 
-import java.util.Map;
+import com.kamal.MyProject.Records.Product;
+
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -13,5 +15,30 @@ public class StreamConcept {
            System.out.println(k+" : "+v);
        });
 
+        List<Product> productList = Arrays.asList(
+                new Product("Laptop", "Electronics", 1500),
+                new Product("Phone", "Electronics", 800),
+                new Product("Shirt", "Clothing", 50),
+                new Product("Jacket", "Clothing", 120)
+        );
+       productList.stream().collect(Collectors.groupingBy(Product::category, Collectors.counting()))
+               .forEach((k,v)->{
+                   System.out.println(k+" : "+v);
+               });
+
+        List<List<Integer>> listOfLists = Arrays.asList(
+                Arrays.asList(3, 5, 2),
+                Arrays.asList(1, 4, 6)
+        );
+
+        listOfLists.stream().flatMap(List::stream).sorted().collect(Collectors.toList()).forEach(System.out::println);
+
+        //Group Products by Category and Find the Most Expensive Product in Each:
+
+        Map<String, Optional<Product>> res = productList.stream().collect(Collectors.groupingBy(Product::category,
+                Collectors.maxBy(Comparator.comparing(Product::price))
+        ));
+        res.forEach((category, product) ->
+                System.out.println(category + " : " + product.get()));
     }
 }
