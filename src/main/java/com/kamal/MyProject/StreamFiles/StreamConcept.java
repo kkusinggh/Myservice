@@ -1,4 +1,4 @@
-package com.kamal.MyProject;
+package com.kamal.MyProject.StreamFiles;
 
 import java.util.Map;
 import java.util.function.Function;
