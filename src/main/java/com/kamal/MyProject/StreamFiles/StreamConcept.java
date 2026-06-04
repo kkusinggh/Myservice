@@ -1,5 +1,6 @@
 package com.kamal.MyProject.StreamFiles;
 
+import com.kamal.MyProject.Records.Account;
 import com.kamal.MyProject.Records.Product;
 
 import java.util.*;
@@ -40,5 +41,31 @@ public class StreamConcept {
         ));
         res.forEach((category, product) ->
                 System.out.println(category + " : " + product.get()));
+
+        //Remove null values
+        List<String> listWithNulls = Arrays.asList("apple", null, "banana", null, "cherry");
+       Set<String> setwithoutNull = listWithNulls.stream().filter(Objects::nonNull).collect(Collectors.toSet());
+        System.out.println(setwithoutNull);
+
+        //Given a list of Account objects with status and balance fields, calculate the total balance of only active accounts.
+        //
+        List<Account> accountList = Arrays.asList(
+                new Account("active", 2000),
+                new Account("inactive", 500),
+                new Account("active", 1500),
+                new Account("inactive", 800)
+        );
+
+        accountList.stream()
+                .filter(account->"active".equalsIgnoreCase(account.status()))
+                .mapToDouble(Account::balance)
+                .sum();
+
+
+
+
+
+
+                ;
     }
 }
