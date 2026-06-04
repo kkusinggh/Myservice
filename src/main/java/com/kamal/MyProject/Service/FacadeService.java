@@ -6,13 +6,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class FacadeService {
 
-    @Autowired
+   /* @Autowired
     private OrderService orderService;
 
     @Autowired
-    private PaymentService paymentService;
+    private PaymentService paymentService;*/
 
     public void placeOrder(){
+        OrderService orderService = new OrderService();
+        PaymentService paymentService = new PaymentService();
         orderService.createOrder();
         paymentService.processPayment();
     }
