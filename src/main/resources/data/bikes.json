@@ -1,0 +1,8 @@
+{
+  "bike": {
+    "brand": "Trek",
+    "model": "Domane AL 2",
+    "type": "Road Bike",
+    "frame_material": "Aluminum"
+  }
+}

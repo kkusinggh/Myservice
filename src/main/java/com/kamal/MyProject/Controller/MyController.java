@@ -44,10 +44,10 @@ public class MyController {
         return "Data Deleted Successfully";
     }
 
-    @GetMapping("/order")
+/*    @GetMapping("/order")
     public String placeOrder(){
         FacadeService facadeService = new FacadeService();
         facadeService.placeOrder();
         return "success";
-    }
+    }*/
 }

@@ -5,8 +5,8 @@ public class CustomExceptionImpl {
         OrderService orderService = new OrderService();
         try {
             orderService.findOrder(0);
-        }catch (OrderNotFoundException e){
-            e.printStackTrace();
+        }catch (OrderNotFoundException ex){
+            ex.printStackTrace();
         }
 
 

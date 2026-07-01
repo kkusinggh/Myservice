@@ -13,5 +13,13 @@ public class LongestSequenceStream {
         );
        String longestseq =  sentenceList.stream().max(Comparator.comparingInt(x->x.split(" ").length)).orElse("");
         System.out.println(longestseq);
+
+
+
+       String tempres =  sentenceList.stream().min(Comparator.comparingInt(x->x.split(" ").length)).orElse("");
+        System.out.println(tempres);
+
+
+
     }
 }
